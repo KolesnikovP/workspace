@@ -9,7 +9,7 @@ return {
     "williamboman/mason-lspconfig.nvim",
     config = function()
       require("mason-lspconfig").setup({
-        ensure_installed = { "lua_ls", "gopls", "tailwindcss", "sqls" }
+        ensure_installed = { "lua_ls", "gopls", "tailwindcss", "sqls", "pyright", "ruff" }
       })
     end
   },
@@ -65,6 +65,19 @@ return {
             analyses = { unusedparams = true },
           },
         },
+      }
+      -- Python: pyright for types/completion, ruff for linting/formatting (<leader>gf)
+      vim.lsp.config.pyright = {
+        capabilities = capabilities,
+        settings = {
+          pyright = { disableOrganizeImports = true }, -- ruff handles imports
+        },
+      }
+      vim.lsp.config.ruff = {
+        capabilities = capabilities,
+        on_attach = function(client)
+          client.server_capabilities.hoverProvider = false -- let pyright handle hover
+        end,
       }
       vim.lsp.config.sqls = {
         capabilities = capabilities,
